@@ -255,3 +255,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// FAQ accordian logic - keep one card open at a time
+const faqItems = Array.from(document.querySelectorAll(".faq-item"));
+  faqItems.forEach((item) => {
+    item.addEventListener("toggle", () => {
+      if (!item.open) return;
+      faqItems.forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    });
+  });
