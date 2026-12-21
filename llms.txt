@@ -1,0 +1,31 @@
+# Beauty by Anisha
+
+> Beauty by Anisha is a Hoover, Alabama-based hair and makeup artist specializing in bridal beauty, special occasion styling, and personalized makeup lessons for individual clients and event groups across the greater Birmingham area and beyond.
+
+## Core Information
+
+- **Founder / Lead Artist**: Anisha
+- **Location**: Hoover, Alabama (serving the greater Birmingham area and beyond)
+- **Service Settings**: In-studio (Hoover, AL) and on-location travel
+
+## Services
+
+- **Bridal Makeup**: Custom-blended foundation and timeless bridal makeup tailored to all skin tones and undertones, including pre-wedding preview trials, on-location touch-ups, and bridal party packages.
+- **Bridal Hair**: Secure, customized wedding hairstyles planned around dress neckline and wedding timeline, including natural clip-in extension installation and bridal party packages.
+- **Bridal Hair & Makeup Bundle**: Unified hair and makeup design with a streamlined wedding morning schedule and on-location ceremony-to-reception adjustments.
+- **Special Occasion Hair & Makeup**: In-studio or on-location styling for galas, proms, photoshoots, and milestone celebrations for solo clients or groups.
+- **Makeup Lessons**: Personalized one-on-one or group instruction covering soft glam, luminous natural, or editorial evening looks, including custom lash styling.
+
+## Key Details & Policies
+
+- **Inclusivity**: Experienced with all skin tones, undertones, and hair textures.
+- **Bridal Trials**: Strongly recommended a few weeks to a couple of months before the wedding date (ideally timed with a pre-wedding photoshoot).
+- **Preparation**: Clients should arrive with clean, hydrated skin and clean, dry hair, bringing clip-in extensions if applicable.
+- **Booking & Quotes**: Custom quotes and date inquiries are submitted via the website's contact form, which accepts event details, party headcount, and up to 3 inspiration photos (25 MB limit).
+
+## Main Sections
+
+- [Home](https://beautybyanisha.com): Overview of services, client policies, FAQs, and bridal/event inquiry form.
+- [Services](https://beautybyanisha.com): Detailed breakdown of bridal packages, special occasion styling, and makeup lessons.
+- [FAQs](https://beautybyanisha.com): Answers regarding travel fees, bridal trials, hair/skin preparation, and group bookings.
+- [Book Your Date](https://beautybyanisha.com): Inquiry form to request a custom quote and schedule a trial.
