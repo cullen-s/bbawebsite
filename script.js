@@ -1,15 +1,24 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // =========================================================================
+  // Configuration & Constants
+  // =========================================================================
   const MAX_FILES = 3;
   const MAX_TOTAL_BYTES = 25 * 1024 * 1024; // 25 MB total submission limit
   const FORMINIT_ENDPOINT = "https://forminit.com/f/1ueaaio24ah";
+  const MIN_PARTY_COUNT = 1;
+  const MAX_PARTY_COUNT = 100;
 
-  // 1. Update footer year automatically
+  // =========================================================================
+  // Footer Year
+  // =========================================================================
   const yearEl = document.getElementById("year");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // 2. Smooth scroll-reveal animations
+  // =========================================================================
+  // Scroll-Reveal Animations
+  // =========================================================================
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -24,7 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-  // 3. Pre-select service & toggle bridal party checkboxes
+  // =========================================================================
+  // Service Selection & Bridal Party Visibility
+  // =========================================================================
   const serviceSelect = document.getElementById("service");
   const partyGroup = document.getElementById("party-group");
 
@@ -34,6 +45,10 @@ document.addEventListener("DOMContentLoaded", () => {
     "Bridal Hair and Makeup Bundle",
   ];
 
+  /**
+   * Shows or hides the bridal party checkboxes based on the selected service.
+   * Clears any checked boxes when switching to a non-bridal service.
+   */
   function updatePartyVisibility() {
     if (!serviceSelect || !partyGroup) return;
     const isBridal = bridalServices.includes(serviceSelect.value);
@@ -61,9 +76,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 4. US phone auto-formatting (###-###-####) & E.164 (+1) conversion
+  // =========================================================================
+  // US Phone Auto-Formatting & E.164 Conversion
+  // =========================================================================
   const phoneInput = document.getElementById("phone");
 
+  /**
+   * Extracts up to 10 US digits from raw input, stripping a leading country code "1"
+   * when an 11-digit number is provided.
+   */
   function extractUsTenDigits(rawValue) {
     let digits = (rawValue || "").replace(/\D/g, "");
     if (digits.length === 11 && digits.startsWith("1")) {
@@ -72,6 +93,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return digits.slice(0, 10);
   }
 
+  /**
+   * Formats raw phone input into ###-###-#### as the user types.
+   */
   function formatUsPhone(rawValue) {
     const digits = extractUsTenDigits(rawValue);
     if (digits.length <= 3) return digits;
@@ -79,6 +103,10 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
   }
 
+  /**
+   * Converts a US phone value to E.164 (+1##########).
+   * Returns "" if blank, or null if incomplete/invalid.
+   */
   function toE164UsPhone(rawValue) {
     const digits = extractUsTenDigits(rawValue);
     if (!digits) return "";
@@ -93,19 +121,28 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 5. File upload validation & preview (up to 3 pictures)
+  // =========================================================================
+  // File Upload Validation & Inquiry Form Submission
+  // =========================================================================
+  const partyCountInput = document.getElementById("partyCount");
   const photoInput = document.getElementById("photos");
   const fileListEl = document.getElementById("file-list");
   const form = document.getElementById("inquiry-form");
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("submit-btn");
 
+  /**
+   * Updates the form status banner text and color.
+   */
   function setStatus(message, isError = false) {
     if (!statusEl) return;
     statusEl.style.color = isError ? "#8c3724" : "#285280";
     statusEl.textContent = message;
   }
 
+  /**
+   * Renders the list of selected inspiration photos and their sizes in KB.
+   */
   function renderFileList(files) {
     if (!fileListEl) return;
     fileListEl.innerHTML = "";
@@ -117,6 +154,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /**
+   * Validates selected files against count, MIME type, and total byte limit.
+   */
   function validateFiles() {
     if (!photoInput) return true;
     const files = Array.from(photoInput.files || []);
@@ -144,6 +184,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
+  if (partyCountInput) {
+    partyCountInput.addEventListener("input", () => {
+      partyCountInput.setCustomValidity("");
+    });
+  }
+
   if (photoInput) {
     photoInput.addEventListener("change", () => {
       setStatus("", false);
@@ -156,7 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Form submission -> Forminit multipart/form-data delivery
+  // Form submission -> Forminit multipart/form-data delivery
   if (form) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -170,6 +216,26 @@ document.addEventListener("DOMContentLoaded", () => {
           );
         } else {
           phoneInput.setCustomValidity("");
+        }
+      }
+
+      if (partyCountInput) {
+        const rawPartyCount = partyCountInput.value.trim();
+        if (rawPartyCount) {
+          const count = Number(rawPartyCount);
+          if (
+            !Number.isInteger(count) ||
+            count < MIN_PARTY_COUNT ||
+            count > MAX_PARTY_COUNT
+          ) {
+            partyCountInput.setCustomValidity(
+              `Please enter a number between ${MIN_PARTY_COUNT} and ${MAX_PARTY_COUNT}.`
+            );
+          } else {
+            partyCountInput.setCustomValidity("");
+          }
+        } else {
+          partyCountInput.setCustomValidity("");
         }
       }
 
@@ -196,6 +262,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (venueInput && !venueInput.value.trim()) {
         formData.set("fi-text-venue", "Not provided");
       }
+
+      const rawPartyCount = partyCountInput ? partyCountInput.value.trim() : "";
+      formData.set(
+        "fi-text-partyCount",
+        rawPartyCount ? String(Number(rawPartyCount)) : "Not specified"
+      );
 
       const selectedParty = Array.from(
         form.querySelectorAll('input[name="partyMembers"]:checked')
@@ -256,13 +328,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-// FAQ accordian logic - keep one card open at a time
+// =========================================================================
+// FAQ Accordion (Single-Open Behavior)
+// =========================================================================
 const faqItems = Array.from(document.querySelectorAll(".faq-item"));
-  faqItems.forEach((item) => {
-    item.addEventListener("toggle", () => {
-      if (!item.open) return;
-      faqItems.forEach((other) => {
-        if (other !== item) other.open = false;
-      });
+faqItems.forEach((item) => {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    faqItems.forEach((other) => {
+      if (other !== item) other.open = false;
     });
   });
+});
